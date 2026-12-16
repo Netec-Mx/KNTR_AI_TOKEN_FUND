@@ -18,7 +18,7 @@ Al finalizar la demostración, serás capaz de:
 Actividades de la demostración y su duración:
 
 ```mermaid
-flowchart LR
+flowchart TD
     I(["Inicio"])
     I --> T1["Tarea 1<br/>Diagnosticar la situación actual<br/>⏱️ 8 min"]
     T1 --> T2["Tarea 2<br/>Aplicar las palancas de producción<br/>⏱️ 12 min"]
@@ -35,7 +35,7 @@ flowchart LR
 Palancas del caso integrador en las tres etapas:
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph P["Producción"]
         R["Enrutador por complejidad<br/>50 % a Alfa Mini"]
     end

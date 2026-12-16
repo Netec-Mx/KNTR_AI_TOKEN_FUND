@@ -18,7 +18,7 @@ Al finalizar la demostración, serás capaz de:
 Actividades de la demostración y su duración:
 
 ```mermaid
-flowchart LR
+flowchart TD
     I(["Inicio"])
     I --> T1["Tarea 1<br/>Revisar las soluciones y los supuestos<br/>⏱️ 10 min"]
     T1 --> T2["Tarea 2<br/>Calcular el costo total por resumen válido<br/>⏱️ 20 min"]

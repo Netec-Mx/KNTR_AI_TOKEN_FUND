@@ -18,7 +18,7 @@ Al finalizar la demostración, serás capaz de:
 Actividades de la demostración y su duración:
 
 ```mermaid
-flowchart LR
+flowchart TD
     I(["Inicio"])
     I --> T1["Tarea 1<br/>Revisar el uso observado y los hallazgos<br/>⏱️ 10 min"]
     T1 --> T2["Tarea 2<br/>Calcular el costo observado y las palancas de AURA Atiende<br/>⏱️ 15 min"]
@@ -35,7 +35,7 @@ flowchart LR
 Efecto rebote: la eficiencia baja el costo unitario, lo que habilita más uso.
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["Optimización<br/>menos tokens por resultado"] --> B["Costo por resultado<br/>más bajo"]
     B --> C["Nuevos usos y canales<br/>WhatsApp, más horarios"]
     C --> D["Más solicitudes<br/>y más tokens"]

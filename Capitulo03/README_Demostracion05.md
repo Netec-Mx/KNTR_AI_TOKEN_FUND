@@ -18,7 +18,7 @@ Al finalizar la demostración, serás capaz de:
 Actividades de la demostración y su duración:
 
 ```mermaid
-flowchart LR
+flowchart TD
     I(["Inicio"])
     I --> T1["Tarea 1<br/>Revisar los perfiles de uso<br/>⏱️ 10 min"]
     T1 --> T2["Tarea 2<br/>Calcular los tokens por sesión<br/>⏱️ 20 min"]
@@ -35,7 +35,7 @@ flowchart LR
 Cómo crece la entrada en una sesión: cada turno reenvía el prompt de sistema y todo el historial anterior.
 
 ```mermaid
-flowchart LR
+flowchart TD
     T1["Turno 1<br/>sistema + pregunta 1"] --> T2["Turno 2<br/>sistema + turno 1 completo<br/>+ pregunta 2"]
     T2 --> T3["Turno 3<br/>sistema + turnos 1 y 2<br/>+ pregunta 3"]
     T3 --> TN["Turno n<br/>sistema + n-1 turnos<br/>+ pregunta n"]

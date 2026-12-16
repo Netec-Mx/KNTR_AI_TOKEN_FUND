@@ -18,7 +18,7 @@ Al finalizar la demostración, serás capaz de:
 Actividades de la demostración y su duración:
 
 ```mermaid
-flowchart LR
+flowchart TD
     I(["Inicio"])
     I --> T1["Tarea 1<br/>Preparar el libro y revisar los tres casos<br/>⏱️ 10 min"]
     T1 --> T2["Tarea 2<br/>Clasificar los componentes por etapa<br/>⏱️ 20 min"]
@@ -35,7 +35,7 @@ flowchart LR
 Ciclo económico de la IA que se usa en todo el curso (producción, consumo y valor):
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph P["Producción"]
         E["Energía, centro de datos<br/>y GPU del proveedor"] --> M["Modelo servido por API<br/>o autoalojado"]
     end

@@ -1,4 +1,8 @@
 ---
+course_id: kntraitokenfund
+lab_id: l008
+tracking: true
+position: 8
 layout: lab
 title: "Demostración 8. Crear un tablero de consumo y reglas básicas de showback y alertas"
 permalink: /lab8/lab8/
@@ -81,9 +85,12 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** El gateway registra tokens, no dinero; el costo se calcula con la tarifa vigente del modelo.
 
-- {% include step_label.html %} Descargar y abrir [Demo08_Tablero_Consumo.xlsx]({{ '/Capitulo04/recursos/Demo08_Tablero_Consumo.xlsx' | relative_url }}).
 
-- {% include step_label.html %} En la hoja `Registro`, escribir las siguientes fórmulas:
+{% assign tracking_task_id = "t001" %}
+
+- {% include step_label.html id="s001" %} Descargar y abrir [Demo08_Tablero_Consumo.xlsx]({{ '/Capitulo04/recursos/Demo08_Tablero_Consumo.xlsx' | relative_url }}).
+
+- {% include step_label.html id="s002" %} En la hoja `Registro`, escribir las siguientes fórmulas:
 
 ```text
 H2  =(F2*BUSCARV(D2,Tarifas!$A$2:$E$5,3,FALSO)+G2*BUSCARV(D2,Tarifas!$A$2:$E$5,5,FALSO))/1000000
@@ -91,7 +98,7 @@ H2  =(F2*BUSCARV(D2,Tarifas!$A$2:$E$5,3,FALSO)+G2*BUSCARV(D2,Tarifas!$A$2:$E$5,5
 
 - **Copiar:** hacer doble clic en el controlador de relleno de H2 para copiar hasta H151.
 
-- {% include step_label.html %} Seleccionar una celda de los datos y pulsar **Ctrl+T** para convertir el rango en tabla; confirmar **La tabla tiene encabezados**.
+- {% include step_label.html id="s003" %} Seleccionar una celda de los datos y pulsar **Ctrl+T** para convertir el rango en tabla; confirmar **La tabla tiene encabezados**.
 
 - **Comprobar:** la suma de la columna H es USD 1,189.98.
 
@@ -108,19 +115,22 @@ H2  =(F2*BUSCARV(D2,Tarifas!$A$2:$E$5,3,FALSO)+G2*BUSCARV(D2,Tarifas!$A$2:$E$5,5
 
 **Por qué:** Un tablero responde en segundos quién consume, en qué caso de uso y cuándo; es la base de la visibilidad FinOps.
 
-- {% include step_label.html %} Con una celda de la tabla seleccionada, elegir **Insertar > Tabla dinámica > Nueva hoja de cálculo** y renombrar la hoja como `Tablero`.
+
+{% assign tracking_task_id = "t002" %}
+
+- {% include step_label.html id="s004" %} Con una celda de la tabla seleccionada, elegir **Insertar > Tabla dinámica > Nueva hoja de cálculo** y renombrar la hoja como `Tablero`.
 
 - **Campos:** Filas = Área; Columnas = Caso de uso; Valores = Suma de Costo (USD).
 
-- {% include step_label.html %} Insertar una segunda tabla dinámica en la misma hoja (celda H3) con Filas = Fecha, Columnas = Área y Valores = Suma de Costo (USD).
+- {% include step_label.html id="s005" %} Insertar una segunda tabla dinámica en la misma hoja (celda H3) con Filas = Fecha, Columnas = Área y Valores = Suma de Costo (USD).
 
 - **Si Excel agrupa las fechas por mes:** hacer clic derecho en una fecha > **Desagrupar**.
 
-- {% include step_label.html %} Con la segunda tabla seleccionada, elegir **Insertar > Gráfico de líneas**.
+- {% include step_label.html id="s006" %} Con la segunda tabla seleccionada, elegir **Insertar > Gráfico de líneas**.
 
 - **Qué verás:** un pico en la línea de Ventas el 18/11/2026, el día de mayor gasto (USD 62.14 en total).
 
-- {% include step_label.html %} Insertar una **Segmentación de datos** por Modelo (**Analizar tabla dinámica > Insertar segmentación de datos**).
+- {% include step_label.html id="s007" %} Insertar una **Segmentación de datos** por Modelo (**Analizar tabla dinámica > Insertar segmentación de datos**).
 
 **Al terminar esta tarea debes tener:**
 
@@ -136,7 +146,10 @@ H2  =(F2*BUSCARV(D2,Tarifas!$A$2:$E$5,3,FALSO)+G2*BUSCARV(D2,Tarifas!$A$2:$E$5,5
 
 **Por qué:** El showback hace visible el gasto a quien lo genera; es el primer paso para que cada área gestione su consumo.
 
-- {% include step_label.html %} En la hoja `Presupuestos`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t003" %}
+
+- {% include step_label.html id="s008" %} En la hoja `Presupuestos`, escribir las siguientes fórmulas:
 
 ```text
 C2  =SUMAR.SI(Registro!$B$2:$B$151,A2,Registro!$H$2:$H$151)
@@ -146,14 +159,14 @@ F2  =C2/30
 
 - **Copiar:** copiar C2, D2 y F2 hasta la fila 6.
 
-- {% include step_label.html %} En la fila 7 (Total):
+- {% include step_label.html id="s009" %} En la fila 7 (Total):
 
 ```text
 C7  =SUMA(C2:C6)
 D7  =C7/B7
 ```
 
-- {% include step_label.html %} Comprobar: Atención a clientes USD 603.12, Ventas USD 79.26.
+- {% include step_label.html id="s010" %} Comprobar: Atención a clientes USD 603.12, Ventas USD 79.26.
 
 - **Qué verás:** Atención a clientes concentra el 50.7 % del gasto.
 
@@ -169,7 +182,10 @@ D7  =C7/B7
 
 **Por qué:** Una alerta temprana permite actuar antes del cierre del mes; la anomalía detecta errores como un agente en bucle.
 
-- {% include step_label.html %} En la hoja `Presupuestos`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t004" %}
+
+- {% include step_label.html id="s011" %} En la hoja `Presupuestos`, escribir las siguientes fórmulas:
 
 ```text
 E2  =SI(D2>=1,"Crítico",SI(D2>=0.8,"Advertencia","Normal"))
@@ -178,11 +194,11 @@ G2  =CONTAR.SI.CONJUNTO(Registro!$B$2:$B$151,A2,Registro!$H$2:$H$151,">"&2*F2)
 
 - **Copiar:** copiar E2 y G2 hasta la fila 6.
 
-- {% include step_label.html %} Seleccionar D2:D6 y aplicar **Inicio > Formato condicional > Conjuntos de iconos > Semáforo**; después, en **Administrar reglas**, ajustar verde por debajo de 0.8, amarillo de 0.8 a 1 y rojo desde 1.
+- {% include step_label.html id="s012" %} Seleccionar D2:D6 y aplicar **Inicio > Formato condicional > Conjuntos de iconos > Semáforo**; después, en **Administrar reglas**, ajustar verde por debajo de 0.8, amarillo de 0.8 a 1 y rojo desde 1.
 
 - **Qué verás:** Ventas en rojo (105.7 %), Legal en amarillo (85.3 %) y las demás áreas en verde.
 
-- {% include step_label.html %} En la hoja `Registro`, seleccionar H2:H151 y crear la regla **Formato condicional > Nueva regla > Utilice una fórmula** con la fórmula siguiente y relleno rojo:
+- {% include step_label.html id="s013" %} En la hoja `Registro`, seleccionar H2:H151 y crear la regla **Formato condicional > Nueva regla > Utilice una fórmula** con la fórmula siguiente y relleno rojo:
 
 
 ```text
@@ -204,11 +220,14 @@ Regla  =$H2>2*SUMAR.SI($B$2:$B$151,$B2,$H$2:$H$151)/30
 
 **Por qué:** Las reglas deben estar escritas, con responsable y acción, para que el tablero se use igual cada mes.
 
-- {% include step_label.html %} Crear la hoja `Reglas` con las columnas `Regla`, `Condición`, `Acción`, `Responsable` y documentar al menos cuatro reglas.
+
+{% assign tracking_task_id = "t005" %}
+
+- {% include step_label.html id="s014" %} Crear la hoja `Reglas` con las columnas `Regla`, `Condición`, `Acción`, `Responsable` y documentar al menos cuatro reglas.
 
 - **Ejemplo:** *Advertencia de presupuesto: % consumido ≥ 80 % antes del día 20; acción: revisar con el dueño del caso; responsable: FinOps.*
 
-- {% include step_label.html %} Guardar como `Demo08_Tablero_Consumo_[INICIALES].xlsx`.
+- {% include step_label.html id="s015" %} Guardar como `Demo08_Tablero_Consumo_[INICIALES].xlsx`.
 
 **Al terminar esta tarea debes tener:**
 

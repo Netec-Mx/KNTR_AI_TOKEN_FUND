@@ -1,0 +1,64 @@
+kntraitokenfund:
+  title: "AI Tokenomics Fundamentals"
+  intro: "Fundamentos económicos de inteligencia artificial, consumo de tokens y generación de valor."
+  labs:
+    - id: lab1
+      title: "Demostración 1. Clasificar componentes, responsables y flujos económicos de tres casos de IA"
+      url: "/lab1/lab1/"
+      duration: "75 minutos"
+      desc: "Demostración 1. Clasificar componentes, responsables y flujos económicos de tres casos de IA"
+    - id: lab2
+      title: "Demostración 2. Construir una línea base en hoja de cálculo: tokens, solicitudes y costos unitarios"
+      url: "/lab2/lab2/"
+      duration: "75 minutos"
+      desc: "Demostración 2. Construir una línea base en hoja de cálculo: tokens, solicitudes y costos unitarios"
+    - id: lab3
+      title: "Demostración 3. Comparar escenarios de producción y proveedores usando una matriz costo-rendimiento"
+      url: "/lab3/lab3/"
+      duration: "75 minutos"
+      desc: "Demostración 3. Comparar escenarios de producción y proveedores usando una matriz costo-rendimiento"
+    - id: lab4
+      title: "Demostración 4. Dimensionar capacidad para cargas variables y justificar la alternativa seleccionada"
+      url: "/lab4/lab4/"
+      duration: "75 minutos"
+      desc: "Demostración 4. Dimensionar capacidad para cargas variables y justificar la alternativa seleccionada"
+    - id: lab5
+      title: "Demostración 5. Calcular consumo y costo mensual para tres perfiles de uso"
+      url: "/lab5/lab5/"
+      duration: "75 minutos"
+      desc: "Demostración 5. Calcular consumo y costo mensual para tres perfiles de uso"
+    - id: lab6
+      title: "Demostración 6. Construir pronósticos base, crecimiento y pico con análisis de sensibilidad"
+      url: "/lab6/lab6/"
+      duration: "75 minutos"
+      desc: "Demostración 6. Construir pronósticos base, crecimiento y pico con análisis de sensibilidad"
+    - id: lab7
+      title: "Demostración 7. Diagnosticar desperdicios y cuantificar oportunidades de reducción de costos, considerando el efecto rebote y el valor del consumo adicional"
+      url: "/lab7/lab7/"
+      duration: "75 minutos"
+      desc: "Demostración 7. Diagnosticar desperdicios y cuantificar oportunidades de reducción de costos, considerando el efecto rebote y el valor del consumo adicional"
+    - id: lab8
+      title: "Demostración 8. Crear un tablero de consumo y reglas básicas de showback y alertas"
+      url: "/lab8/lab8/"
+      duration: "75 minutos"
+      desc: "Demostración 8. Crear un tablero de consumo y reglas básicas de showback y alertas"
+    - id: lab9
+      title: "Demostración 9. Construir un caso de negocio con TCA, costo por resultado válido y ROI estimado"
+      url: "/lab9/lab9/"
+      duration: "75 minutos"
+      desc: "Demostración 9. Construir un caso de negocio con TCA, costo por resultado válido y ROI estimado"
+    - id: lab10
+      title: "Demostración 10. Comparar dos soluciones con costo, calidad, beneficio y riesgo"
+      url: "/lab10/lab10/"
+      duration: "75 minutos"
+      desc: "Demostración 10. Comparar dos soluciones con costo, calidad, beneficio y riesgo"
+    - id: lab11
+      title: "Demostración 11. Caso integrador: optimizar la economía de un servicio de IA"
+      url: "/lab11/lab11/"
+      duration: "60 minutos"
+      desc: "Demostración 11. Caso integrador: optimizar la economía de un servicio de IA"
+    - id: lab12
+      title: "Demostración 12. Presentar y defender un plan económico con KPIs, supuestos y recomendaciones"
+      url: "/lab12/lab12/"
+      duration: "72 minutos"
+      desc: "Demostración 12. Presentar y defender un plan económico con KPIs, supuestos y recomendaciones"

@@ -1,4 +1,8 @@
 ---
+course_id: kntraitokenfund
+lab_id: l007
+tracking: true
+position: 7
 layout: lab
 title: "Demostración 7. Diagnosticar desperdicios y cuantificar oportunidades de reducción de costos, considerando el efecto rebote y el valor del consumo adicional"
 permalink: /lab7/lab7/
@@ -95,9 +99,12 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** No todo el gasto adicional es desperdicio; hay que distinguir reintentos y contexto innecesario de uso legítimo.
 
-- {% include step_label.html %} Descargar y abrir [Demo07_Desperdicio_y_Rebote.xlsx]({{ '/Capitulo04/recursos/Demo07_Desperdicio_y_Rebote.xlsx' | relative_url }}).
 
-- {% include step_label.html %} Leer la hoja `Hallazgos` y escribir en la columna D la fuente de desperdicio o la palanca de cada uno.
+{% assign tracking_task_id = "t001" %}
+
+- {% include step_label.html id="s001" %} Descargar y abrir [Demo07_Desperdicio_y_Rebote.xlsx]({{ '/Capitulo04/recursos/Demo07_Desperdicio_y_Rebote.xlsx' | relative_url }}).
+
+- {% include step_label.html id="s002" %} Leer la hoja `Hallazgos` y escribir en la columna D la fuente de desperdicio o la palanca de cada uno.
 
 - **Categorías:** reintentos, contexto excesivo, llamadas innecesarias, selección de modelo, caché, procesamiento por lotes.
 
@@ -113,7 +120,10 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** Las tres palancas afectan al mismo caso; si se calculan por separado sobre el costo observado, el ahorro total se sobreestima.
 
-- {% include step_label.html %} En la hoja `Palancas`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t002" %}
+
+- {% include step_label.html id="s003" %} En la hoja `Palancas`, escribir las siguientes fórmulas:
 
 ```text
 C2  =Uso_Observado!D2*(1+Uso_Observado!E2)*(Uso_Observado!F2*Tarifas!C3+Uso_Observado!G2*Tarifas!E3)/1000000
@@ -124,7 +134,7 @@ C4  =D3
 D4  =Uso_Observado!D2*1.01*((Uso_Observado!F2-(Uso_Observado!I2-500)-Uso_Observado!H2)*Tarifas!C3+Uso_Observado!H2*Tarifas!D3+Uso_Observado!G2*Tarifas!E3)/1000000
 ```
 
-- {% include step_label.html %} Comprobar: costo observado de AURA Atiende USD 691.97; después de las tres palancas USD 383.96.
+- {% include step_label.html id="s004" %} Comprobar: costo observado de AURA Atiende USD 691.97; después de las tres palancas USD 383.96.
 
 - **Qué verás:** la caché del prompt de sistema ahorra más que eliminar reintentos, porque afecta a todas las llamadas.
 
@@ -140,7 +150,10 @@ D4  =Uso_Observado!D2*1.01*((Uso_Observado!F2-(Uso_Observado!I2-500)-Uso_Observa
 
 **Por qué:** Cada caso tiene palancas distintas: la caché de respuestas evita llamadas, la selección de modelo baja la tarifa y los lotes aplican un descuento por aceptar más latencia.
 
-- {% include step_label.html %} En la hoja `Palancas`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t003" %}
+
+- {% include step_label.html id="s005" %} En la hoja `Palancas`, escribir las siguientes fórmulas:
 
 ```text
 C5  =Uso_Observado!D4*(Uso_Observado!F4*Tarifas!C3+Uso_Observado!G4*Tarifas!E3)/1000000
@@ -151,7 +164,7 @@ C7  =D6
 D7  =C7*0.5
 ```
 
-- {% include step_label.html %} En la hoja `Palancas`, escribir las siguientes fórmulas:
+- {% include step_label.html id="s006" %} En la hoja `Palancas`, escribir las siguientes fórmulas:
 
 ```text
 E2  =C2-D2
@@ -160,7 +173,7 @@ F2  =E2/($C$2+$C$5+$C$6)
 
 - **Copiar:** copiar E2:F2 hasta la fila 7.
 
-- {% include step_label.html %} En la fila 8 (Total):
+- {% include step_label.html id="s007" %} En la fila 8 (Total):
 
 ```text
 C8  =C2+C5+C6
@@ -169,7 +182,7 @@ E8  =SUMA(E2:E7)
 F8  =SUMA(F2:F7)
 ```
 
-- {% include step_label.html %} Comprobar: ahorro total USD 613.29 al mes (48.4 % del gasto observado); costo optimizado USD 654.68.
+- {% include step_label.html id="s008" %} Comprobar: ahorro total USD 613.29 al mes (48.4 % del gasto observado); costo optimizado USD 654.68.
 
 - **Si no ocurre así:** revisar que C3, C4 y C7 tomen el costo después de la palanca anterior.
 
@@ -186,7 +199,10 @@ F8  =SUMA(F2:F7)
 
 **Por qué:** Con AURA Atiende 45 % más barato por resultado, el área de Atención decidió habilitarlo en WhatsApp; la eficiencia aumenta la demanda (paradoja de Jevons).
 
-- {% include step_label.html %} En la hoja `Rebote`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t004" %}
+
+- {% include step_label.html id="s009" %} En la hoja `Rebote`, escribir las siguientes fórmulas:
 
 ```text
 B4  =Palancas!D4*(1+B2)
@@ -194,7 +210,7 @@ B5  =B4+Palancas!D5+Palancas!D7
 B6  =Palancas!C8-B5
 ```
 
-- {% include step_label.html %} Comprobar: con el rebote, el costo optimizado sube a USD 808.27 y el ahorro neto baja a USD 459.70 (36.3 %).
+- {% include step_label.html id="s010" %} Comprobar: con el rebote, el costo optimizado sube a USD 808.27 y el ahorro neto baja a USD 459.70 (36.3 %).
 
 - **Qué verás:** el rebote se come una cuarta parte del ahorro, pero el gasto sigue por debajo del observado.
 
@@ -210,7 +226,10 @@ B6  =Palancas!C8-B5
 
 **Por qué:** Más tokens no es malo si producen más resultados válidos con un valor mayor que su costo; es tokenmaxxing cuando el volumen crece sin resultados.
 
-- {% include step_label.html %} En la hoja `Rebote`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t005" %}
+
+- {% include step_label.html id="s011" %} En la hoja `Rebote`, escribir las siguientes fórmulas:
 
 ```text
 B7  =Uso_Observado!D2/4*0.7*B2
@@ -218,11 +237,11 @@ B8  =B4-Palancas!D4
 B9  =B7*B3
 ```
 
-- {% include step_label.html %} Comparar el costo adicional (USD 153.58) con el valor adicional (USD 20,160.00) y escribir la conclusión en A11.
+- {% include step_label.html id="s012" %} Comparar el costo adicional (USD 153.58) con el valor adicional (USD 20,160.00) y escribir la conclusión en A11.
 
 - **Indicador de control:** costo por conversación resuelta. Si el volumen sube y este indicador también sube, el consumo adicional no está generando valor.
 
-- {% include step_label.html %} Guardar como `Demo07_Desperdicio_y_Rebote_[INICIALES].xlsx`.
+- {% include step_label.html id="s013" %} Guardar como `Demo07_Desperdicio_y_Rebote_[INICIALES].xlsx`.
 
 **Al terminar esta tarea debes tener:**
 

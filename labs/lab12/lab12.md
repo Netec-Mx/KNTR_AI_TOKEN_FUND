@@ -1,4 +1,8 @@
 ---
+course_id: kntraitokenfund
+lab_id: l012
+tracking: true
+position: 12
 layout: lab
 title: "Demostración 12. Presentar y defender un plan económico con KPIs, supuestos y recomendaciones"
 permalink: /lab12/lab12/
@@ -81,9 +85,12 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** Un plan de una página obliga a priorizar: la dirección necesita la decisión, la cifra y el supuesto, no todo el detalle.
 
-- {% include step_label.html %} Descargar y abrir [Demo12_Plan_Economico.xlsx]({{ '/Capitulo06/recursos/Demo12_Plan_Economico.xlsx' | relative_url }}) y tus libros de las demostraciones anteriores.
 
-- {% include step_label.html %} Completar la columna B de `Plan` con cifras de tus libros.
+{% assign tracking_task_id = "t001" %}
+
+- {% include step_label.html id="s001" %} Descargar y abrir [Demo12_Plan_Economico.xlsx]({{ '/Capitulo06/recursos/Demo12_Plan_Economico.xlsx' | relative_url }}) y tus libros de las demostraciones anteriores.
+
+- {% include step_label.html id="s002" %} Completar la columna B de `Plan` con cifras de tus libros.
 
 - **Cifras de referencia:** línea base USD 1,228.80 al mes; ahorro de palancas USD 613.29 al mes; TCA de AURA Atiende USD 134,887.54; ROI año 1 81.6 %.
 
@@ -99,11 +106,14 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** Los KPIs conectan las decisiones con su seguimiento; cada nivel tiene un responsable distinto.
 
-- {% include step_label.html %} Completar las columnas B a G de `KPIs`.
+
+{% assign tracking_task_id = "t002" %}
+
+- {% include step_label.html id="s003" %} Completar las columnas B a G de `KPIs`.
 
 - **Ejemplos:** Valor: costo por resultado válido, ROI. Consumo: tokens por resultado, % de aciertos de caché. Producción: costo por millón de tokens, utilización de capacidad reservada.
 
-- {% include step_label.html %} Comprobar que cada KPI tiene fórmula, valor actual tomado de tus libros, meta a 6 meses y responsable.
+- {% include step_label.html id="s004" %} Comprobar que cada KPI tiene fórmula, valor actual tomado de tus libros, meta a 6 meses y responsable.
 
 **Al terminar esta tarea debes tener:**
 
@@ -117,11 +127,14 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** La credibilidad del plan depende de mostrar qué supuestos lo sostienen y cómo se vigilarán.
 
-- {% include step_label.html %} Completar las filas S1 a S6.
+
+{% assign tracking_task_id = "t003" %}
+
+- {% include step_label.html id="s005" %} Completar las filas S1 a S6.
 
 - **Incluir al menos:** atribución del beneficio, crecimiento de la demanda, precio por token, tasa de resultados válidos, efecto rebote y capacidad en picos.
 
-- {% include step_label.html %} Para cada supuesto, usar tu análisis de sensibilidad (Demostración 6) o la prueba de atribución (Demostración 9) para describir el efecto si cambia.
+- {% include step_label.html id="s006" %} Para cada supuesto, usar tu análisis de sensibilidad (Demostración 6) o la prueba de atribución (Demostración 9) para describir el efecto si cambia.
 
 **Al terminar esta tarea debes tener:**
 
@@ -135,11 +148,14 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** Defender una recomendación económica frente a Finanzas, Tecnología y Negocio requiere un mensaje breve y respaldado por cifras.
 
-- {% include step_label.html %} Preparar la exposición en este orden: situación, decisión, cifras clave, KPIs, riesgos y petición concreta a la dirección.
+
+{% assign tracking_task_id = "t004" %}
+
+- {% include step_label.html id="s007" %} Preparar la exposición en este orden: situación, decisión, cifras clave, KPIs, riesgos y petición concreta a la dirección.
 
 - **Formato:** puede presentarse directamente desde la hoja `Plan` o con una diapositiva.
 
-- {% include step_label.html %} Exponer en 5 minutos. El resto del grupo anota una pregunta por presentación.
+- {% include step_label.html id="s008" %} Exponer en 5 minutos. El resto del grupo anota una pregunta por presentación.
 
 **Al terminar esta tarea debes tener:**
 
@@ -153,11 +169,14 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** Las preguntas repasan los conceptos fundamentales del curso: precio frente a valor, efecto rebote, tokenmaxxing, TCA y atribución.
 
-- {% include step_label.html %} El instructor elige tres preguntas de la hoja `Preguntas`; responder cada una en menos de un minuto.
+
+{% assign tracking_task_id = "t005" %}
+
+- {% include step_label.html id="s009" %} El instructor elige tres preguntas de la hoja `Preguntas`; responder cada una en menos de un minuto.
 
 - **Respuesta modelo para Q2:** que el gasto total suba no es un problema si el costo por resultado válido baja y el valor adicional supera al costo adicional, como en la Demostración 7.
 
-- {% include step_label.html %} Escribir en la columna C de `Preguntas` una respuesta breve para las seis preguntas y guardar como `Demo12_Plan_Economico_[INICIALES].xlsx`.
+- {% include step_label.html id="s010" %} Escribir en la columna C de `Preguntas` una respuesta breve para las seis preguntas y guardar como `Demo12_Plan_Economico_[INICIALES].xlsx`.
 
 **Al terminar esta tarea debes tener:**
 

@@ -1,4 +1,8 @@
 ---
+course_id: kntraitokenfund
+lab_id: l009
+tracking: true
+position: 9
 layout: lab
 title: "Demostración 9. Construir un caso de negocio con TCA, costo por resultado válido y ROI estimado"
 permalink: /lab9/lab9/
@@ -81,9 +85,12 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** La factura del proveedor no incluye desarrollo, operación ni revisión humana; omitirlos infla el ROI.
 
-- {% include step_label.html %} Descargar y abrir [Demo09_Caso_de_Negocio_TCA.xlsx]({{ '/Capitulo05/recursos/Demo09_Caso_de_Negocio_TCA.xlsx' | relative_url }}).
 
-- {% include step_label.html %} Revisar la hoja `Costos`.
+{% assign tracking_task_id = "t001" %}
+
+- {% include step_label.html id="s001" %} Descargar y abrir [Demo09_Caso_de_Negocio_TCA.xlsx]({{ '/Capitulo05/recursos/Demo09_Caso_de_Negocio_TCA.xlsx' | relative_url }}).
+
+- {% include step_label.html id="s002" %} Revisar la hoja `Costos`.
 
 - **Qué verás:** la inferencia, con la tarifa optimizada de la Demostración 7, es USD 4,607.54 al año.
 
@@ -99,7 +106,10 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** El TCA es el denominador correcto del ROI; conocer su composición muestra qué palancas existen además de los tokens.
 
-- {% include step_label.html %} En la hoja `Resultado`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t002" %}
+
+- {% include step_label.html id="s003" %} En la hoja `Resultado`, escribir las siguientes fórmulas:
 
 ```text
 B2  =SUMA(Costos!D2:D8)
@@ -108,7 +118,7 @@ B4  =B2-B3
 B5  =Costos!D2/B2
 ```
 
-- {% include step_label.html %} Comprobar: TCA USD 134,887.54; los tokens son solo el 3.4 % del TCA.
+- {% include step_label.html id="s004" %} Comprobar: TCA USD 134,887.54; los tokens son solo el 3.4 % del TCA.
 
 - **Dato actual:** analistas citados por la Tokenomics Foundation estiman que los tokens representan entre 10 % y 25 % del gasto total de IA en empresas; en servicios de bajo volumen el porcentaje es aún menor.
 
@@ -125,7 +135,10 @@ B5  =Costos!D2/B2
 
 **Por qué:** Un caso de negocio honesto separa el beneficio bruto del atribuible y no monetiza lo que no puede medir.
 
-- {% include step_label.html %} En la hoja `Resultado`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t003" %}
+
+- {% include step_label.html id="s005" %} En la hoja `Resultado`, escribir las siguientes fórmulas:
 
 ```text
 B6  =Beneficios!B2*12*Beneficios!B3*Beneficios!B4*Beneficios!B5
@@ -133,7 +146,7 @@ B7  =B6*Beneficios!B7
 B8  =B7*Beneficios!B8
 ```
 
-- {% include step_label.html %} En la hoja `Beneficios`, debajo de la tabla, escribir tres beneficios intangibles que no se monetizan.
+- {% include step_label.html id="s006" %} En la hoja `Beneficios`, debajo de la tabla, escribir tres beneficios intangibles que no se monetizan.
 
 - **Ejemplos:** atención 24/7, menor tiempo de espera, agentes humanos dedicados a casos complejos.
 
@@ -150,7 +163,10 @@ B8  =B7*Beneficios!B8
 
 **Por qué:** Comparar el costo por resultado solo con tokens y con TCA muestra cuánto se subestima el costo real si se mira solo la factura.
 
-- {% include step_label.html %} En la hoja `Resultado`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t004" %}
+
+- {% include step_label.html id="s007" %} En la hoja `Resultado`, escribir las siguientes fórmulas:
 
 ```text
 B9   =Costos!D2/B6
@@ -161,7 +177,7 @@ B13  =B3/B12
 B14  =(Beneficios!B2*12*Beneficios!B3*Beneficios!B4*Beneficios!B6*Beneficios!B7*Beneficios!B8-B4)/B4
 ```
 
-- {% include step_label.html %} Comprobar: costo por resultado válido USD 0.0135 con solo tokens frente a USD 0.3965 con TCA; ROI año 1 81.6 %; recuperación en 3.9 meses.
+- {% include step_label.html id="s008" %} Comprobar: costo por resultado válido USD 0.0135 con solo tokens frente a USD 0.3965 con TCA; ROI año 1 81.6 %; recuperación en 3.9 meses.
 
 - **Importante:** el año 2 no tiene costos únicos y la adopción sube a 90 %, por eso su ROI es mayor.
 
@@ -178,17 +194,20 @@ B14  =(Beneficios!B2*12*Beneficios!B3*Beneficios!B4*Beneficios!B6*Beneficios!B7*
 
 **Por qué:** El ROI de la IA depende de supuestos difíciles de medir; mostrar el escenario pesimista da credibilidad.
 
-- {% include step_label.html %} Escribir en B15 (etiqueta en A15):
+
+{% assign tracking_task_id = "t005" %}
+
+- {% include step_label.html id="s009" %} Escribir en B15 (etiqueta en A15):
 
 ```text
 B15  =(B7*Beneficios!B9-B2)/B2
 ```
 
-- {% include step_label.html %} Interpretar: con 30 % de atribución el ROI del año 1 es -9.2 %.
+- {% include step_label.html id="s010" %} Interpretar: con 30 % de atribución el ROI del año 1 es -9.2 %.
 
 - **Escribir en A17:** dos límites del caso (por ejemplo, atribución estimada y adopción no probada) y cómo se validarán en 90 días.
 
-- {% include step_label.html %} Guardar como `Demo09_Caso_de_Negocio_TCA_[INICIALES].xlsx`.
+- {% include step_label.html id="s011" %} Guardar como `Demo09_Caso_de_Negocio_TCA_[INICIALES].xlsx`.
 
 **Al terminar esta tarea debes tener:**
 

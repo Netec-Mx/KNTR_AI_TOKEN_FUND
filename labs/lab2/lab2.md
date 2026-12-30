@@ -1,4 +1,8 @@
 ---
+course_id: kntraitokenfund
+lab_id: l002
+tracking: true
+position: 2
 layout: lab
 title: "Demostración 2. Construir una línea base en hoja de cálculo: tokens, solicitudes y costos unitarios"
 permalink: /lab2/lab2/
@@ -81,13 +85,16 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** Una línea base solo es defendible si cada cifra sale de un supuesto visible; aquí no se escriben números a mano en los cálculos.
 
-- {% include step_label.html %} Descargar y abrir [Demo02_Linea_Base_AURA.xlsx]({{ '/Capitulo01/recursos/Demo02_Linea_Base_AURA.xlsx' | relative_url }}).
 
-- {% include step_label.html %} Abrir la hoja `Tarifas` y comprobar que los precios de salida son cinco veces los de entrada en los modelos Alfa.
+{% assign tracking_task_id = "t001" %}
+
+- {% include step_label.html id="s001" %} Descargar y abrir [Demo02_Linea_Base_AURA.xlsx]({{ '/Capitulo01/recursos/Demo02_Linea_Base_AURA.xlsx' | relative_url }}).
+
+- {% include step_label.html id="s002" %} Abrir la hoja `Tarifas` y comprobar que los precios de salida son cinco veces los de entrada en los modelos Alfa.
 
 - **Dato actual:** en los precios publicados por los principales proveedores en 2026, la salida cuesta entre 3 y 8 veces la entrada, y la lectura desde caché tiene descuentos de 75 % a 90 %.
 
-- {% include step_label.html %} Abrir la hoja `Casos` y anotar qué representa una unidad de trabajo en cada caso.
+- {% include step_label.html id="s003" %} Abrir la hoja `Casos` y anotar qué representa una unidad de trabajo en cada caso.
 
 - **Qué verás:** AURA Atiende mide sesiones con 4 solicitudes cada una; Resume y Consulta hacen una solicitud por unidad.
 
@@ -104,7 +111,10 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** El volumen de tokens es la base de cualquier factura de IA; separar entrada y salida permite aplicar la tarifa correcta a cada uno.
 
-- {% include step_label.html %} En la hoja `Linea_Base`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t002" %}
+
+- {% include step_label.html id="s004" %} En la hoja `Linea_Base`, escribir las siguientes fórmulas:
 
 ```text
 B2  =BUSCARV($A2,Casos!$A$2:$J$4,4,FALSO)*BUSCARV($A2,Casos!$A$2:$J$4,5,FALSO)
@@ -114,7 +124,7 @@ D2  =B2*BUSCARV($A2,Casos!$A$2:$J$4,7,FALSO)
 
 - **Copiar:** seleccionar B2:D2 y arrastrar el controlador de relleno hasta la fila 4.
 
-- {% include step_label.html %} Comprobar que AURA Atiende muestre 240,000 solicitudes, 516,000,000 tokens de entrada y 60,000,000 de salida.
+- {% include step_label.html id="s005" %} Comprobar que AURA Atiende muestre 240,000 solicitudes, 516,000,000 tokens de entrada y 60,000,000 de salida.
 
 - **Si aparece #N/A:** el código de la columna A no coincide con la hoja `Casos`; no modifiques los códigos.
 
@@ -131,7 +141,10 @@ D2  =B2*BUSCARV($A2,Casos!$A$2:$J$4,7,FALSO)
 
 **Por qué:** El costo depende de la tarifa del modelo asignado a cada caso; la búsqueda anidada toma el modelo de `Casos` y su precio de `Tarifas`.
 
-- {% include step_label.html %} En la hoja `Linea_Base`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t003" %}
+
+- {% include step_label.html id="s006" %} En la hoja `Linea_Base`, escribir las siguientes fórmulas:
 
 ```text
 E2  =C2/1000000*BUSCARV(BUSCARV($A2,Casos!$A$2:$J$4,8,FALSO),Tarifas!$A$2:$E$5,3,FALSO)
@@ -141,7 +154,7 @@ G2  =E2+F2
 
 - **Copiar:** seleccionar E2:G2 y copiar hasta la fila 4.
 
-- {% include step_label.html %} En la fila 5 (Total), escribir en B5 la suma y copiarla de C5 a G5:
+- {% include step_label.html id="s007" %} En la fila 5 (Total), escribir en B5 la suma y copiarla de C5 a G5:
 
 ```text
 B5  =SUMA(B2:B4)
@@ -149,7 +162,7 @@ B5  =SUMA(B2:B4)
 
 - **Copiar:** arrastrar B5 hacia la derecha hasta G5.
 
-- {% include step_label.html %} Verificar que el total mensual en G5 sea **USD 1,228.80**.
+- {% include step_label.html id="s008" %} Verificar que el total mensual en G5 sea **USD 1,228.80**.
 
 - **Si no ocurre así:** revisar que la columna 3 de `Tarifas` es la entrada y la 5 es la salida.
 
@@ -166,7 +179,10 @@ B5  =SUMA(B2:B4)
 
 **Por qué:** El costo total no permite comparar casos de distinto tamaño; los costos unitarios sí, y el costo por resultado válido es el que se conecta con el valor.
 
-- {% include step_label.html %} En la hoja `Linea_Base`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t004" %}
+
+- {% include step_label.html id="s009" %} En la hoja `Linea_Base`, escribir las siguientes fórmulas:
 
 ```text
 H2  =G2/B2
@@ -178,7 +194,7 @@ L2  =F2/G2
 
 - **Copiar:** seleccionar H2:L2 y copiar hasta la fila 4.
 
-- {% include step_label.html %} Completar la fila de totales:
+- {% include step_label.html id="s010" %} Completar la fila de totales:
 
 ```text
 H5  =G5/B5
@@ -188,7 +204,7 @@ K5  =G5/J5
 L5  =F5/G5
 ```
 
-- {% include step_label.html %} Aplicar formato de moneda con 6 decimales a H y K (**Inicio > Número > Más formatos de número**).
+- {% include step_label.html id="s011" %} Aplicar formato de moneda con 6 decimales a H y K (**Inicio > Número > Más formatos de número**).
 
 - **Qué verás:** el costo por resultado válido de AURA Resume (USD 0.0522) es casi 7 veces el de AURA Consulta (USD 0.0075).
 
@@ -205,13 +221,16 @@ L5  =F5/G5
 
 **Por qué:** La línea base será el punto de partida de los pronósticos y de las optimizaciones; las conclusiones deben quedar escritas para defenderlas.
 
-- {% include step_label.html %} Responder en una hoja nueva `Conclusiones`: ¿qué caso consume más tokens?, ¿qué caso tiene el mayor costo por resultado?, ¿qué porcentaje del costo es salida?
+
+{% assign tracking_task_id = "t005" %}
+
+- {% include step_label.html id="s012" %} Responder en una hoja nueva `Conclusiones`: ¿qué caso consume más tokens?, ¿qué caso tiene el mayor costo por resultado?, ¿qué porcentaje del costo es salida?
 
 - **Dato para la discusión:** la salida representa 36.8 % del costo de AURA Atiende aunque solo es 10.4 % de sus tokens.
 
-- {% include step_label.html %} Cambiar temporalmente en `Casos` los tokens de entrada de AURA Atiende de 2,150 a 1,450 y observar el nuevo total. Después regresar el valor a 2,150.
+- {% include step_label.html id="s013" %} Cambiar temporalmente en `Casos` los tokens de entrada de AURA Atiende de 2,150 a 1,450 y observar el nuevo total. Después regresar el valor a 2,150.
 
-- {% include step_label.html %} Guardar como `Demo02_Linea_Base_AURA_[INICIALES].xlsx`.
+- {% include step_label.html id="s014" %} Guardar como `Demo02_Linea_Base_AURA_[INICIALES].xlsx`.
 
 **Al terminar esta tarea debes tener:**
 

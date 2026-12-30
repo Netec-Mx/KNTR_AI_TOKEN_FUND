@@ -1,4 +1,8 @@
 ---
+course_id: kntraitokenfund
+lab_id: l004
+tracking: true
+position: 4
 layout: lab
 title: "Demostración 4. Dimensionar capacidad para cargas variables y justificar la alternativa seleccionada"
 permalink: /lab4/lab4/
@@ -81,9 +85,12 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** Dimensionar para el promedio provoca rechazos en el pico; dimensionar para el pico de campaña deja capacidad ociosa la mayor parte del mes.
 
-- {% include step_label.html %} Descargar y abrir [Demo04_Capacidad_Cargas_Variables.xlsx]({{ '/Capitulo02/recursos/Demo04_Capacidad_Cargas_Variables.xlsx' | relative_url }}).
 
-- {% include step_label.html %} Revisar las hojas `Supuestos`, `Perfil_Horario` y `Opciones`.
+{% assign tracking_task_id = "t001" %}
+
+- {% include step_label.html id="s001" %} Descargar y abrir [Demo04_Capacidad_Cargas_Variables.xlsx]({{ '/Capitulo02/recursos/Demo04_Capacidad_Cargas_Variables.xlsx' | relative_url }}).
+
+- {% include step_label.html id="s002" %} Revisar las hojas `Supuestos`, `Perfil_Horario` y `Opciones`.
 
 - **Qué verás:** el perfil horario reparte el 100 % de las solicitudes del día; la hora 9 concentra el 9 %.
 
@@ -100,7 +107,10 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** La capacidad se contrata en tokens por minuto; la factura se calcula en tokens totales. Hay que pasar de una unidad a otra.
 
-- {% include step_label.html %} En la hoja `Perfil_Horario`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t002" %}
+
+- {% include step_label.html id="s003" %} En la hoja `Perfil_Horario`, escribir las siguientes fórmulas:
 
 ```text
 C2  =Supuestos!$B$2*B2
@@ -112,7 +122,7 @@ G2  =MAX(0,E2-2*Supuestos!$B$7)*60
 
 - **Copiar:** seleccionar C2:G2 y copiar hasta la fila 25 (hora 23).
 
-- {% include step_label.html %} En la fila 26 escribir los totales (en D26 y E26 se calcula el pico, no la suma):
+- {% include step_label.html id="s004" %} En la fila 26 escribir los totales (en D26 y E26 se calcula el pico, no la suma):
 
 ```text
 B26  =SUMA(B2:B25)
@@ -123,11 +133,11 @@ F26  =SUMA(F2:F25)
 G26  =SUMA(G2:G25)
 ```
 
-- {% include step_label.html %} Comprobar: pico normal 288,000 TPM a la hora 9, pico de campaña 864,000 TPM.
+- {% include step_label.html id="s005" %} Comprobar: pico normal 288,000 TPM a la hora 9, pico de campaña 864,000 TPM.
 
 - **Opcional:** insertar un gráfico de líneas con D2:E25 y una línea horizontal en 200 000 TPM (2 unidades).
 
-- {% include step_label.html %} Contar las horas en que la demanda supera la capacidad reservada (escribir en I2:I4, con etiquetas en H2:H4):
+- {% include step_label.html id="s006" %} Contar las horas en que la demanda supera la capacidad reservada (escribir en I2:I4, con etiquetas en H2:H4):
 
 ```text
 I2  =CONTAR.SI(D2:D25,">"&2*Supuestos!B7)
@@ -148,7 +158,10 @@ I4  =CONTAR.SI(E2:E25,">"&3*Supuestos!B7)
 
 **Por qué:** Cada alternativa paga distinto: pago por uso cobra todos los tokens, la reserva cobra capacidad aunque no se use y el híbrido combina ambos.
 
-- {% include step_label.html %} En la hoja `Opciones`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t003" %}
+
+- {% include step_label.html id="s007" %} En la hoja `Opciones`, escribir las siguientes fórmulas:
 
 ```text
 C2  =Supuestos!B2*Supuestos!B3*Supuestos!B4/1000000*Supuestos!B5
@@ -161,13 +174,13 @@ C5  =2*Supuestos!B8+Perfil_Horario!F26*Supuestos!B4/1000000*Supuestos!B5
 D5  =2*Supuestos!B8+(Perfil_Horario!F26*(Supuestos!B4-Supuestos!B10)+Perfil_Horario!G26*Supuestos!B10)/1000000*Supuestos!B5
 ```
 
-- {% include step_label.html %} Calcular la utilización de las 2 unidades reservadas en un mes normal (etiqueta en A7):
+- {% include step_label.html id="s008" %} Calcular la utilización de las 2 unidades reservadas en un mes normal (etiqueta en A7):
 
 ```text
 B7  =(Supuestos!B2*Supuestos!B3*Supuestos!B4-Perfil_Horario!F26*Supuestos!B4)/(2*Supuestos!B7*60*24*Supuestos!B4)
 ```
 
-- {% include step_label.html %} Comprobar el híbrido: USD 4,832.32 en mes normal y USD 6,328.54 con campaña, con utilización de 58.2 %.
+- {% include step_label.html id="s009" %} Comprobar el híbrido: USD 4,832.32 en mes normal y USD 6,328.54 con campaña, con utilización de 58.2 %.
 
 - **Importante:** la opción 2 no envía excedente a pago por uso; en campaña rechaza o encola las solicitudes que superan 300 000 TPM.
 
@@ -184,11 +197,14 @@ B7  =(Supuestos!B2*Supuestos!B3*Supuestos!B4-Perfil_Horario!F26*Supuestos!B4)/(2
 
 **Por qué:** La alternativa más barata no sirve si rechaza clientes en el pico o si depende de capacidad compartida sin garantía.
 
-- {% include step_label.html %} Escribir el riesgo principal de cada alternativa en E2:E5.
+
+{% assign tracking_task_id = "t004" %}
+
+- {% include step_label.html id="s010" %} Escribir el riesgo principal de cada alternativa en E2:E5.
 
 - **Pistas:** pago por uso llega a 86.4 % del límite en campaña y no garantiza latencia; 3 unidades tienen 13 horas con rechazo en días de campaña; 9 unidades quedan ociosas la mayor parte del mes.
 
-- {% include step_label.html %} Agregar una columna F `Utilización o margen` con un dato que respalde cada riesgo.
+- {% include step_label.html id="s011" %} Agregar una columna F `Utilización o margen` con un dato que respalde cada riesgo.
 
 **Al terminar esta tarea debes tener:**
 
@@ -202,9 +218,12 @@ B7  =(Supuestos!B2*Supuestos!B3*Supuestos!B4-Perfil_Horario!F26*Supuestos!B4)/(2
 
 **Por qué:** La decisión de capacidad compromete presupuesto fijo; Finanzas y Operaciones necesitan ver costo, riesgo y utilización juntos.
 
-- {% include step_label.html %} En la hoja `Opciones`, debajo de la tabla, escribir la alternativa elegida, su costo esperado anual (8 meses normales y 4 con campaña) y las condiciones para revisarla.
 
-- {% include step_label.html %} Guardar como `Demo04_Capacidad_Cargas_Variables_[INICIALES].xlsx`.
+{% assign tracking_task_id = "t005" %}
+
+- {% include step_label.html id="s012" %} En la hoja `Opciones`, debajo de la tabla, escribir la alternativa elegida, su costo esperado anual (8 meses normales y 4 con campaña) y las condiciones para revisarla.
+
+- {% include step_label.html id="s013" %} Guardar como `Demo04_Capacidad_Cargas_Variables_[INICIALES].xlsx`.
 
 **Al terminar esta tarea debes tener:**
 

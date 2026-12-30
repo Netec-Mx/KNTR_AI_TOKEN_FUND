@@ -1,4 +1,8 @@
 ---
+course_id: kntraitokenfund
+lab_id: l001
+tracking: true
+position: 1
 layout: lab
 title: "Demostración 1. Clasificar componentes, responsables y flujos económicos de tres casos de IA"
 permalink: /lab1/lab1/
@@ -99,13 +103,16 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** Clasificar componentes exige entender qué hace cada servicio y qué resultado espera el negocio.
 
-- {% include step_label.html %} Descargar [Demo01_Componentes_AURA.xlsx]({{ '/Capitulo01/recursos/Demo01_Componentes_AURA.xlsx' | relative_url }}) y abrirlo en Excel. Si aparece **Vista protegida**, seleccionar **Habilitar edición**.
 
-- {% include step_label.html %} Leer la hoja `Instrucciones` y abrir la hoja `Componentes`.
+{% assign tracking_task_id = "t001" %}
+
+- {% include step_label.html id="s001" %} Descargar [Demo01_Componentes_AURA.xlsx]({{ '/Capitulo01/recursos/Demo01_Componentes_AURA.xlsx' | relative_url }}) y abrirlo en Excel. Si aparece **Vista protegida**, seleccionar **Habilitar edición**.
+
+- {% include step_label.html id="s002" %} Leer la hoja `Instrucciones` y abrir la hoja `Componentes`.
 
 - **Qué verás:** 18 filas (C01 a C18), seis por caso, y las columnas amarillas **Etapa**, **Responsable**, **Flujo** y **Justificación**.
 
-- {% include step_label.html %} Escribir en una celda libre de la hoja `Instrucciones` (por ejemplo, A14) una línea por caso con el resultado de negocio que persigue.
+- {% include step_label.html id="s003" %} Escribir en una celda libre de la hoja `Instrucciones` (por ejemplo, A14) una línea por caso con el resultado de negocio que persigue.
 
 - **Ejemplo:** *AURA Atiende: resolver consultas de clientes sin agente humano.*
 
@@ -122,15 +129,18 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** Separar las etapas evita mezclar el precio del cómputo (producción) con el volumen de tokens (consumo) o con el beneficio (valor), que tienen responsables y palancas distintos.
 
-- {% include step_label.html %} Seleccionar la celda E2 y elegir la etapa en la lista desplegable.
+
+{% assign tracking_task_id = "t002" %}
+
+- {% include step_label.html id="s004" %} Seleccionar la celda E2 y elegir la etapa en la lista desplegable.
 
 - **Regla práctica:** si el componente genera o habilita la capacidad de inferencia es **Producción**; si determina cuántos tokens se envían o se reciben es **Consumo**; si mide o representa el resultado de negocio es **Valor**.
 
-- {% include step_label.html %} Completar E2:E19. En la columna **Justificación** (H) escribir una frase corta para los componentes dudosos.
+- {% include step_label.html id="s005" %} Completar E2:E19. En la columna **Justificación** (H) escribir una frase corta para los componentes dudosos.
 
 - **Componentes que suelen generar discusión:** C09 (procesamiento por lotes), C12 (contrato con el proveedor) y C16 (preguntas repetidas).
 
-- {% include step_label.html %} En una celda libre (por ejemplo, J2) contar los componentes de cada etapa con la fórmula siguiente y copiarla para Consumo y Valor:
+- {% include step_label.html id="s006" %} En una celda libre (por ejemplo, J2) contar los componentes de cada etapa con la fórmula siguiente y copiarla para Consumo y Valor:
 
 
 ```text
@@ -138,7 +148,7 @@ J2  =CONTAR.SI($E$2:$E$19,"Producción")
 ```
 
 
-- {% include step_label.html %} Comparar el conteo con la clave del instructor: 6 de producción, 6 de consumo y 6 de valor.
+- {% include step_label.html id="s007" %} Comparar el conteo con la clave del instructor: 6 de producción, 6 de consumo y 6 de valor.
 
 - **Si no coincide:** revisar las filas que tengan justificación; se aceptan otras respuestas si la justificación es coherente.
 
@@ -155,13 +165,16 @@ J2  =CONTAR.SI($E$2:$E$19,"Producción")
 
 **Por qué:** Un gasto sin responsable no se gobierna. FinOps necesita saber quién decide cada palanca: el proveedor fija la tarifa, Arquitectura decide el contexto y Negocio valida el resultado.
 
-- {% include step_label.html %} Completar F2:F19 con el responsable principal de cada componente usando la lista desplegable.
 
-- {% include step_label.html %} Completar G2:G19 con el tipo de flujo.
+{% assign tracking_task_id = "t003" %}
+
+- {% include step_label.html id="s008" %} Completar F2:F19 con el responsable principal de cada componente usando la lista desplegable.
+
+- {% include step_label.html id="s009" %} Completar G2:G19 con el tipo de flujo.
 
 - **Costo variable:** crece con el número de tokens o solicitudes. **Costo fijo:** se paga aunque no haya solicitudes. **Uso (tokens):** determina la cantidad consumida. **Beneficio:** valor monetario o de tiempo. **Control:** mecanismo para medir o limitar.
 
-- {% include step_label.html %} Aplicar un filtro (**Datos > Filtro**) y filtrar la columna Responsable por **FinOps** y luego por **Arquitectura** para verificar qué palancas quedan en cada equipo.
+- {% include step_label.html id="s010" %} Aplicar un filtro (**Datos > Filtro**) y filtrar la columna Responsable por **FinOps** y luego por **Arquitectura** para verificar qué palancas quedan en cada equipo.
 
 **Al terminar esta tarea debes tener:**
 
@@ -176,13 +189,16 @@ J2  =CONTAR.SI($E$2:$E$19,"Producción")
 
 **Por qué:** Cada caso debe medirse con la unidad que refleja su valor: por ejemplo, el costo por token de AURA Atiende no dice nada hasta que se convierte en costo por conversación resuelta.
 
-- {% include step_label.html %} Seleccionar el signo **+** junto a las pestañas para crear una hoja y renombrarla `Flujo`.
 
-- {% include step_label.html %} Escribir en A1:E1 los encabezados `Caso`, `Producción`, `Consumo`, `Valor`, `Unidad de medición principal` y completar una fila por caso con los componentes que correspondan.
+{% assign tracking_task_id = "t004" %}
+
+- {% include step_label.html id="s011" %} Seleccionar el signo **+** junto a las pestañas para crear una hoja y renombrarla `Flujo`.
+
+- {% include step_label.html id="s012" %} Escribir en A1:E1 los encabezados `Caso`, `Producción`, `Consumo`, `Valor`, `Unidad de medición principal` y completar una fila por caso con los componentes que correspondan.
 
 - **Ejemplo para AURA Atiende:** Producción: C01 y C04; Consumo: C02, C03 y C06; Valor: C05; Unidad: costo por conversación resuelta sin agente humano.
 
-- {% include step_label.html %} Agregar en la fila 6 una nota con el componente que, en tu opinión, tiene más impacto en el costo de cada caso y por qué.
+- {% include step_label.html id="s013" %} Agregar en la fila 6 una nota con el componente que, en tu opinión, tiene más impacto en el costo de cada caso y por qué.
 
 **Al terminar esta tarea debes tener:**
 
@@ -197,11 +213,14 @@ J2  =CONTAR.SI($E$2:$E$19,"Producción")
 
 **Por qué:** La discusión de los casos dudosos es el objetivo didáctico: muestra que la misma decisión (por ejemplo, usar lotes) es de consumo aunque cambie el precio de producción.
 
-- {% include step_label.html %} Comparar tu matriz con la tabla de **Resultado esperado** de esta guía y marcar en rojo las celdas diferentes.
 
-- {% include step_label.html %} Para cada diferencia, decidir si tu respuesta es válida y dejarla documentada en la columna Justificación.
+{% assign tracking_task_id = "t005" %}
 
-- {% include step_label.html %} Guardar el libro con el nombre `Demo01_Componentes_AURA_[INICIALES].xlsx` (**Archivo > Guardar como**).
+- {% include step_label.html id="s014" %} Comparar tu matriz con la tabla de **Resultado esperado** de esta guía y marcar en rojo las celdas diferentes.
+
+- {% include step_label.html id="s015" %} Para cada diferencia, decidir si tu respuesta es válida y dejarla documentada en la columna Justificación.
+
+- {% include step_label.html id="s016" %} Guardar el libro con el nombre `Demo01_Componentes_AURA_[INICIALES].xlsx` (**Archivo > Guardar como**).
 
 **Al terminar esta tarea debes tener:**
 

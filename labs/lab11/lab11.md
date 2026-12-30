@@ -1,4 +1,8 @@
 ---
+course_id: kntraitokenfund
+lab_id: l011
+tracking: true
+position: 11
 layout: lab
 title: "Demostración 11. Caso integrador: optimizar la economía de un servicio de IA"
 permalink: /lab11/lab11/
@@ -101,9 +105,12 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** Toda optimización parte de un diagnóstico con los mismos indicadores que se usarán después.
 
-- {% include step_label.html %} Descargar y abrir [Demo11_Caso_Integrador.xlsx]({{ '/Capitulo06/recursos/Demo11_Caso_Integrador.xlsx' | relative_url }}).
 
-- {% include step_label.html %} En la hoja `Antes_Despues`, escribir las siguientes fórmulas:
+{% assign tracking_task_id = "t001" %}
+
+- {% include step_label.html id="s001" %} Descargar y abrir [Demo11_Caso_Integrador.xlsx]({{ '/Capitulo06/recursos/Demo11_Caso_Integrador.xlsx' | relative_url }}).
+
+- {% include step_label.html id="s002" %} En la hoja `Antes_Despues`, escribir las siguientes fórmulas:
 
 ```text
 B2   =Situacion_Actual!B2
@@ -118,7 +125,7 @@ B10  =B7*Situacion_Actual!B9
 B11  =B10/B6
 ```
 
-- {% include step_label.html %} Comprobar: costo total USD 1,492.00 y costo por respuesta útil USD 0.0585.
+- {% include step_label.html id="s003" %} Comprobar: costo total USD 1,492.00 y costo por respuesta útil USD 0.0585.
 
 **Al terminar esta tarea debes tener:**
 
@@ -132,14 +139,17 @@ B11  =B10/B6
 
 **Por qué:** El enrutamiento por complejidad es una decisión de producción: cambia qué modelo genera los tokens y a qué precio.
 
-- {% include step_label.html %} En la hoja `Antes_Despues`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t002" %}
+
+- {% include step_label.html id="s004" %} En la hoja `Antes_Despues`, escribir las siguientes fórmulas:
 
 ```text
 C2  =B2*1.3
 C3  =C2*(1-0.15)
 ```
 
-- {% include step_label.html %} Calcular en una celda libre (por ejemplo, F3) las consultas para cada modelo: `=C3*0.5`.
+- {% include step_label.html id="s005" %} Calcular en una celda libre (por ejemplo, F3) las consultas para cada modelo: `=C3*0.5`.
 
 - **Qué verás:** 33,150 consultas llegan al modelo, 16,575 a Alfa Estándar y 16,575 a Alfa Mini; 5,850 se responden desde caché.
 
@@ -155,7 +165,10 @@ C3  =C2*(1-0.15)
 
 **Por qué:** El reordenamiento de fragmentos reduce el contexto a la mitad en todas las consultas que llegan al modelo.
 
-- {% include step_label.html %} En la hoja `Antes_Despues`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t003" %}
+
+- {% include step_label.html id="s006" %} En la hoja `Antes_Despues`, escribir las siguientes fórmulas:
 
 ```text
 C4  =C3*0.5*((Situacion_Actual!B4+2500)*Tarifas!C3+Situacion_Actual!B6*Tarifas!E3)/1000000+C3*0.5*((Situacion_Actual!B4+2500)*Tarifas!C4+Situacion_Actual!B6*Tarifas!E4)/1000000
@@ -163,7 +176,7 @@ C5  =1400
 C6  =C4+C5
 ```
 
-- {% include step_label.html %} Comprobar: costo de tokens USD 85.61 (-55.4 %), costo total USD 1,485.61.
+- {% include step_label.html id="s007" %} Comprobar: costo de tokens USD 85.61 (-55.4 %), costo total USD 1,485.61.
 
 - **Qué verás:** el costo total casi no cambia: la plataforma pesa más que los tokens en este servicio.
 
@@ -179,7 +192,10 @@ C6  =C4+C5
 
 **Por qué:** La optimización se justifica por el valor que genera: más respuestas útiles por un costo similar.
 
-- {% include step_label.html %} En la hoja `Antes_Despues`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t004" %}
+
+- {% include step_label.html id="s008" %} En la hoja `Antes_Despues`, escribir las siguientes fórmulas:
 
 ```text
 C7   =(C2-C3)*0.88+C3*0.5*0.88+C3*0.5*0.86
@@ -189,7 +205,7 @@ C10  =C7*Situacion_Actual!B9
 C11  =C10/C6
 ```
 
-- {% include step_label.html %} En la hoja `Antes_Despues`, escribir las siguientes fórmulas:
+- {% include step_label.html id="s009" %} En la hoja `Antes_Despues`, escribir las siguientes fórmulas:
 
 ```text
 D2  =C2/B2-1
@@ -197,7 +213,7 @@ D2  =C2/B2-1
 
 - **Copiar:** copiar D2 hasta D11 y aplicar formato de porcentaje.
 
-- {% include step_label.html %} Comprobar: costo por respuesta útil de USD 0.0585 a USD 0.0437; valor de USD 76,500.00 a USD 101,965.50 al mes.
+- {% include step_label.html id="s010" %} Comprobar: costo por respuesta útil de USD 0.0585 a USD 0.0437; valor de USD 76,500.00 a USD 101,965.50 al mes.
 
 - **Interpretación del rebote:** las consultas suben 30 %, pero el costo total baja ligeramente y el valor sube 33 %: es consumo productivo.
 
@@ -213,11 +229,14 @@ D2  =C2/B2-1
 
 **Por qué:** La decisión integral debe conectar producción, consumo y valor en un mensaje claro para la dirección.
 
-- {% include step_label.html %} Crear la hoja `Recomendacion` con: palancas que se aplican, resultado esperado, tres KPIs con meta y un riesgo.
+
+{% assign tracking_task_id = "t005" %}
+
+- {% include step_label.html id="s011" %} Crear la hoja `Recomendacion` con: palancas que se aplican, resultado esperado, tres KPIs con meta y un riesgo.
 
 - **KPIs sugeridos:** costo por respuesta útil, tasa de respuestas útiles, porcentaje de aciertos de caché.
 
-- {% include step_label.html %} Guardar como `Demo11_Caso_Integrador_[INICIALES].xlsx`. Este libro se usa en la Demostración 12.
+- {% include step_label.html id="s012" %} Guardar como `Demo11_Caso_Integrador_[INICIALES].xlsx`. Este libro se usa en la Demostración 12.
 
 **Al terminar esta tarea debes tener:**
 

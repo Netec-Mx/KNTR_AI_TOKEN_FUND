@@ -1,4 +1,8 @@
 ---
+course_id: kntraitokenfund
+lab_id: l005
+tracking: true
+position: 5
 layout: lab
 title: "Demostración 5. Calcular consumo y costo mensual para tres perfiles de uso"
 permalink: /lab5/lab5/
@@ -91,9 +95,12 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** Los patrones de consumo (prompts, contexto, respuestas y sesiones) determinan el costo más que el número de usuarios.
 
-- {% include step_label.html %} Descargar y abrir [Demo05_Perfiles_de_Uso.xlsx]({{ '/Capitulo03/recursos/Demo05_Perfiles_de_Uso.xlsx' | relative_url }}).
 
-- {% include step_label.html %} Revisar la hoja `Perfiles`.
+{% assign tracking_task_id = "t001" %}
+
+- {% include step_label.html id="s001" %} Descargar y abrir [Demo05_Perfiles_de_Uso.xlsx]({{ '/Capitulo03/recursos/Demo05_Perfiles_de_Uso.xlsx' | relative_url }}).
+
+- {% include step_label.html id="s002" %} Revisar la hoja `Perfiles`.
 
 - **Qué verás:** el perfil Avanzado usa herramientas (2 000 tokens de resultados por turno) y 1 500 tokens de razonamiento por turno con Alfa Pro.
 
@@ -109,7 +116,10 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** Si se multiplica la entrada del primer turno por el número de turnos se subestima el consumo; el historial reenviado hace que cada turno sea más caro que el anterior.
 
-- {% include step_label.html %} En la hoja `Calculo`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t002" %}
+
+- {% include step_label.html id="s003" %} En la hoja `Calculo`, escribir las siguientes fórmulas:
 
 ```text
 B2  =Perfiles!F2+Perfiles!G2+Perfiles!H2
@@ -121,7 +131,7 @@ F2  =Perfiles!D2*(Perfiles!G2+Perfiles!I2)
 
 - **Copiar:** seleccionar B2:F2 y copiar hasta la fila 4.
 
-- {% include step_label.html %} Comprobar el perfil Básico: turno 1 con 1,150 tokens, último turno con 2,250 y 5,100 tokens de entrada por sesión.
+- {% include step_label.html id="s004" %} Comprobar el perfil Básico: turno 1 con 1,150 tokens, último turno con 2,250 y 5,100 tokens de entrada por sesión.
 
 - **Qué verás:** una sesión Avanzada consume 102,200 tokens de entrada, 20 veces una sesión Básica.
 
@@ -137,7 +147,10 @@ F2  =Perfiles!D2*(Perfiles!G2+Perfiles!I2)
 
 **Por qué:** El costo por usuario es la unidad que entiende el negocio y la base para un modelo de cobro interno (showback).
 
-- {% include step_label.html %} En la hoja `Calculo`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t003" %}
+
+- {% include step_label.html id="s005" %} En la hoja `Calculo`, escribir las siguientes fórmulas:
 
 ```text
 G2  =(E2*BUSCARV(Perfiles!J2,Tarifas!$A$2:$E$5,3,FALSO)+F2*BUSCARV(Perfiles!J2,Tarifas!$A$2:$E$5,5,FALSO))/1000000
@@ -147,7 +160,7 @@ I2  =G2*H2
 
 - **Copiar:** seleccionar G2:I2 y copiar hasta la fila 4.
 
-- {% include step_label.html %} Comprobar: el usuario Avanzado cuesta USD 70.38 al mes y el Básico USD 0.37.
+- {% include step_label.html id="s006" %} Comprobar: el usuario Avanzado cuesta USD 70.38 al mes y el Básico USD 0.37.
 
 - **Importante:** los 1 500 tokens de razonamiento no se ven en la respuesta, pero se cobran a precio de salida.
 
@@ -163,7 +176,10 @@ I2  =G2*H2
 
 **Por qué:** Ver la distribución del costo por perfil muestra dónde enfocar la gobernanza.
 
-- {% include step_label.html %} En la hoja `Calculo`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t004" %}
+
+- {% include step_label.html id="s007" %} En la hoja `Calculo`, escribir las siguientes fórmulas:
 
 ```text
 J2  =I2*Perfiles!B2
@@ -172,14 +188,14 @@ K2  =J2/$J$5
 
 - **Copiar:** copiar J2:K2 hasta la fila 4.
 
-- {% include step_label.html %} En la fila 5:
+- {% include step_label.html id="s008" %} En la fila 5:
 
 ```text
 J5  =SUMA(J2:J4)
 K5  =SUMA(K2:K4)
 ```
 
-- {% include step_label.html %} Insertar un gráfico circular con A2:A4 y J2:J4 (**Insertar > Gráfico circular**).
+- {% include step_label.html id="s009" %} Insertar un gráfico circular con A2:A4 y J2:J4 (**Insertar > Gráfico circular**).
 
 - **Qué verás:** el perfil Avanzado, con el 10 % de los usuarios, genera el 91.5 % del costo.
 
@@ -196,11 +212,14 @@ K5  =SUMA(K2:K4)
 
 **Por qué:** El perfil que concentra el costo es donde una palanca de consumo tiene más impacto.
 
-- {% include step_label.html %} Crear la hoja `Conclusiones` y escribir qué factor domina el costo del perfil Avanzado y qué dos palancas propones.
+
+{% assign tracking_task_id = "t005" %}
+
+- {% include step_label.html id="s010" %} Crear la hoja `Conclusiones` y escribir qué factor domina el costo del perfil Avanzado y qué dos palancas propones.
 
 - **Ejemplos de palancas:** limitar turnos por sesión con un resumen acumulado, resumir resultados de herramientas, usar Alfa Estándar para pasos sin razonamiento.
 
-- {% include step_label.html %} Guardar como `Demo05_Perfiles_de_Uso_[INICIALES].xlsx`.
+- {% include step_label.html id="s011" %} Guardar como `Demo05_Perfiles_de_Uso_[INICIALES].xlsx`.
 
 **Al terminar esta tarea debes tener:**
 

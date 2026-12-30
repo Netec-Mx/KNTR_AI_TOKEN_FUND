@@ -1,0 +1,4 @@
+
+# Backups locales de migracion
+.migration-backup-labcontrol/
+.labcontrol-template-backup/

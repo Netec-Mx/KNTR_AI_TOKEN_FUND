@@ -1,4 +1,8 @@
 ---
+course_id: kntraitokenfund
+lab_id: l010
+tracking: true
+position: 10
 layout: lab
 title: "Demostración 10. Comparar dos soluciones con costo, calidad, beneficio y riesgo"
 permalink: /lab10/lab10/
@@ -81,9 +85,12 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** La calidad cambia el costo total: cada resumen no válido se paga con tiempo de abogado, que cuesta mucho más que los tokens.
 
-- {% include step_label.html %} Descargar y abrir [Demo10_Comparacion_Soluciones.xlsx]({{ '/Capitulo05/recursos/Demo10_Comparacion_Soluciones.xlsx' | relative_url }}).
 
-- {% include step_label.html %} Revisar las hojas `Supuestos` y `Soluciones` y anotar qué solución esperas que gane antes de calcular.
+{% assign tracking_task_id = "t001" %}
+
+- {% include step_label.html id="s001" %} Descargar y abrir [Demo10_Comparacion_Soluciones.xlsx]({{ '/Capitulo05/recursos/Demo10_Comparacion_Soluciones.xlsx' | relative_url }}).
+
+- {% include step_label.html id="s002" %} Revisar las hojas `Supuestos` y `Soluciones` y anotar qué solución esperas que gane antes de calcular.
 
 **Al terminar esta tarea debes tener:**
 
@@ -97,7 +104,10 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** El costo por resultado válido es la unidad que permite comparar soluciones con distinta calidad.
 
-- {% include step_label.html %} En la hoja `Soluciones`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t002" %}
+
+- {% include step_label.html id="s003" %} En la hoja `Soluciones`, escribir las siguientes fórmulas:
 
 ```text
 F2  =(Supuestos!$B$6*BUSCARV(C2,Tarifas!$A$2:$E$5,3,FALSO)+Supuestos!$B$7*BUSCARV(C2,Tarifas!$A$2:$E$5,5,FALSO))/1000000*(1-Supuestos!$B$8)
@@ -111,7 +121,7 @@ L2  =J2/K2
 
 - **Copiar:** seleccionar F2:L2 y copiar a la fila 3.
 
-- {% include step_label.html %} Comprobar: A cuesta USD 6.11 por resumen válido y B USD 10.96.
+- {% include step_label.html id="s004" %} Comprobar: A cuesta USD 6.11 por resumen válido y B USD 10.96.
 
 - **Qué verás:** B gasta 73 % menos en tokens, pero los tokens son menos del 1 % del costo total; la revisión y el retrabajo deciden.
 
@@ -127,7 +137,10 @@ L2  =J2/K2
 
 **Por qué:** El beneficio se mide contra la alternativa real: el resumen manual de 45 minutos.
 
-- {% include step_label.html %} En la hoja `Soluciones`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t003" %}
+
+- {% include step_label.html id="s005" %} En la hoja `Soluciones`, escribir las siguientes fórmulas:
 
 ```text
 M2  =Supuestos!$B$2*Supuestos!$B$5*Supuestos!$B$3-J2
@@ -135,7 +148,7 @@ M2  =Supuestos!$B$2*Supuestos!$B$5*Supuestos!$B$3-J2
 
 - **Copiar:** copiar M2 a M3.
 
-- {% include step_label.html %} Comprobar: el proceso manual costaría USD 360,000.00 al mes; A ahorra USD 315,008.00 y B USD 286,348.80.
+- {% include step_label.html id="s006" %} Comprobar: el proceso manual costaría USD 360,000.00 al mes; A ahorra USD 315,008.00 y B USD 286,348.80.
 
 **Al terminar esta tarea debes tener:**
 
@@ -149,7 +162,10 @@ M2  =Supuestos!$B$2*Supuestos!$B$5*Supuestos!$B$3-J2
 
 **Por qué:** Una solución más barata puede ser inaceptable si su riesgo legal o de datos es alto.
 
-- {% include step_label.html %} En la hoja `Riesgos`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t004" %}
+
+- {% include step_label.html id="s007" %} En la hoja `Riesgos`, escribir las siguientes fórmulas:
 
 ```text
 D2  =B2*C2
@@ -158,14 +174,14 @@ G2  =E2*F2
 
 - **Copiar:** copiar D2 y G2 hasta la fila 5.
 
-- {% include step_label.html %} Calcular los totales en la fila 6:
+- {% include step_label.html id="s008" %} Calcular los totales en la fila 6:
 
 ```text
 D6  =SUMA(D2:D5)
 G6  =SUMA(G2:G5)
 ```
 
-- {% include step_label.html %} Comprobar: riesgo total A = 31, B = 27.
+- {% include step_label.html id="s009" %} Comprobar: riesgo total A = 31, B = 27.
 
 - **Qué verás:** B tiene menor riesgo total porque usa un modelo disponible en la región y con dos proveedores, pero mayor riesgo de error en cláusulas críticas.
 
@@ -181,7 +197,10 @@ G6  =SUMA(G2:G5)
 
 **Por qué:** La matriz integra los cuatro criterios con pesos acordados y hace explícita la decisión.
 
-- {% include step_label.html %} En la hoja `Decision`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t005" %}
+
+- {% include step_label.html id="s010" %} En la hoja `Decision`, escribir las siguientes fórmulas:
 
 ```text
 C2  =MIN(Soluciones!$L$2:$L$3)/Soluciones!L2*100
@@ -196,11 +215,11 @@ C6  =SUMAPRODUCTO($B$2:$B$5,C2:C5)
 D6  =SUMAPRODUCTO($B$2:$B$5,D2:D5)
 ```
 
-- {% include step_label.html %} Comprobar: A obtiene 98.1 puntos y B 81.8.
+- {% include step_label.html id="s011" %} Comprobar: A obtiene 98.1 puntos y B 81.8.
 
 - **Escribir en A9:** la solución recomendada, el motivo principal y una medida para reducir su mayor riesgo.
 
-- {% include step_label.html %} Guardar como `Demo10_Comparacion_Soluciones_[INICIALES].xlsx`.
+- {% include step_label.html id="s012" %} Guardar como `Demo10_Comparacion_Soluciones_[INICIALES].xlsx`.
 
 **Al terminar esta tarea debes tener:**
 

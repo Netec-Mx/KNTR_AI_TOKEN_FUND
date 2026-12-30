@@ -1,0 +1,14 @@
+title: "AI Tokenomics Fundamentals"
+description: "Fundamentos económicos de inteligencia artificial, consumo de tokens y generación de valor."
+url: "https://netec-mx.github.io"
+baseurl: "/KNTR_AI_TOKEN_FUND"
+repository: "Netec-Mx/KNTR_AI_TOKEN_FUND"
+include:
+  - .well-known
+exclude:
+  - .github
+  - scripts/
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+labcontrol_api_url: "https://labcontrol.superwebapp.com/api"

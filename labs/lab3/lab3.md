@@ -1,4 +1,8 @@
 ---
+course_id: kntraitokenfund
+lab_id: l003
+tracking: true
+position: 3
 layout: lab
 title: "Demostración 3. Comparar escenarios de producción y proveedores usando una matriz costo-rendimiento"
 permalink: /lab3/lab3/
@@ -81,9 +85,12 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** Las opciones no son equivalentes: un modelo más grande suele dar más calidad con más latencia y más costo; autoalojar convierte un costo variable en uno fijo.
 
-- {% include step_label.html %} Descargar y abrir [Demo03_Matriz_Costo_Rendimiento.xlsx]({{ '/Capitulo02/recursos/Demo03_Matriz_Costo_Rendimiento.xlsx' | relative_url }}).
 
-- {% include step_label.html %} Revisar las hojas `Opciones` y `Autoalojado`.
+{% assign tracking_task_id = "t001" %}
+
+- {% include step_label.html id="s001" %} Descargar y abrir [Demo03_Matriz_Costo_Rendimiento.xlsx]({{ '/Capitulo02/recursos/Demo03_Matriz_Costo_Rendimiento.xlsx' | relative_url }}).
+
+- {% include step_label.html id="s002" %} Revisar las hojas `Opciones` y `Autoalojado`.
 
 - **Qué verás:** la opción D no tiene tarifa por token; se paga por hora de nodo más una operación fija mensual.
 
@@ -100,7 +107,10 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** Para comparar API y autoalojado se necesita una unidad común: el costo combinado por millón de tokens con el volumen real del caso.
 
-- {% include step_label.html %} En la hoja `Matriz`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t002" %}
+
+- {% include step_label.html id="s003" %} En la hoja `Matriz`, escribir las siguientes fórmulas:
 
 ```text
 B2  =(Volumen_UC1!$B$2*BUSCARV(Opciones!C2,Tarifas!$A$2:$E$5,3,FALSO)+Volumen_UC1!$B$3*BUSCARV(Opciones!C2,Tarifas!$A$2:$E$5,5,FALSO))/1000000
@@ -108,13 +118,13 @@ B2  =(Volumen_UC1!$B$2*BUSCARV(Opciones!C2,Tarifas!$A$2:$E$5,3,FALSO)+Volumen_UC
 
 - **Copiar:** copiar B2 a B3 y B4 (opciones A, B y C).
 
-- {% include step_label.html %} Para la opción D (autoalojado) escribir en B5:
+- {% include step_label.html id="s004" %} Para la opción D (autoalojado) escribir en B5:
 
 ```text
 B5  =Autoalojado!B2*Autoalojado!B4*Autoalojado!B6+Autoalojado!B5
 ```
 
-- {% include step_label.html %} En la hoja `Matriz`, escribir las siguientes fórmulas:
+- {% include step_label.html id="s005" %} En la hoja `Matriz`, escribir las siguientes fórmulas:
 
 ```text
 C2  =B2/((Volumen_UC1!$B$2+Volumen_UC1!$B$3)/1000000)
@@ -122,7 +132,7 @@ C2  =B2/((Volumen_UC1!$B$2+Volumen_UC1!$B$3)/1000000)
 
 - **Copiar:** copiar C2 hasta C5.
 
-- {% include step_label.html %} Comprobar: A = USD 652.80, B = USD 453.60, C = USD 2,448.00 y D = USD 23,520.00 al mes.
+- {% include step_label.html id="s006" %} Comprobar: A = USD 652.80, B = USD 453.60, C = USD 2,448.00 y D = USD 23,520.00 al mes.
 
 - **Qué verás:** con el volumen actual, la opción D cuesta USD 40.83 por millón de tokens, 36 veces más que A.
 
@@ -139,7 +149,10 @@ C2  =B2/((Volumen_UC1!$B$2+Volumen_UC1!$B$3)/1000000)
 
 **Por qué:** El autoalojado solo es económico cuando el volumen mantiene ocupadas las GPU; la utilización es la variable que define el costo real por token.
 
-- {% include step_label.html %} En la hoja `Autoalojado`, escribir las etiquetas en A8:A11 y las fórmulas en B8:B11:
+
+{% assign tracking_task_id = "t003" %}
+
+- {% include step_label.html id="s007" %} En la hoja `Autoalojado`, escribir las etiquetas en A8:A11 y las fórmulas en B8:B11:
 
 
 ```text
@@ -151,7 +164,7 @@ B11  =Matriz!B5/Matriz!C2*1000000
 
 - **Etiquetas:** A8 `Costo por 1M tokens a plena carga`, A9 `Capacidad del nodo (tokens/mes)`, A10 `Utilización con el volumen actual`, A11 `Tokens/mes de equilibrio frente a A`.
 
-- {% include step_label.html %} Interpretar: a plena carga el nodo produce a USD 0.1667 por millón, pero AURA Atiende solo usa 0.55 % de su capacidad.
+- {% include step_label.html id="s008" %} Interpretar: a plena carga el nodo produce a USD 0.1667 por millón, pero AURA Atiende solo usa 0.55 % de su capacidad.
 
 - **Conclusión:** se necesitarían 20.8 mil millones de tokens al mes (36 veces el volumen actual) para igualar el costo de la opción A.
 
@@ -168,7 +181,10 @@ B11  =Matriz!B5/Matriz!C2*1000000
 
 **Por qué:** Normalizar permite sumar criterios con unidades distintas; en costo y latencia menor es mejor, en calidad y velocidad mayor es mejor.
 
-- {% include step_label.html %} En la hoja `Matriz`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t004" %}
+
+- {% include step_label.html id="s009" %} En la hoja `Matriz`, escribir las siguientes fórmulas:
 
 ```text
 D2  =MIN($B$2:$B$5)/B2*100
@@ -180,11 +196,11 @@ H2  =D2*$D$6+E2*$E$6+F2*$F$6+G2*$G$6
 
 - **Copiar:** seleccionar D2:H2 y copiar hasta la fila 5.
 
-- {% include step_label.html %} Ordenar mentalmente las opciones por la columna H y anotar la primera y la segunda.
+- {% include step_label.html id="s010" %} Ordenar mentalmente las opciones por la columna H y anotar la primera y la segunda.
 
 - **Qué verás:** B obtiene 87.7 y A 85.1; la diferencia es pequeña y depende de los pesos.
 
-- {% include step_label.html %} Cambiar el peso de calidad (E6) a 0.40 y el de costo (D6) a 0.30, observar el resultado y regresar a los valores originales.
+- {% include step_label.html id="s011" %} Cambiar el peso de calidad (E6) a 0.40 y el de costo (D6) a 0.30, observar el resultado y regresar a los valores originales.
 
 - **Qué verás:** con más peso en calidad, A supera a B. La matriz no decide sola; los pesos son una decisión de negocio.
 
@@ -201,9 +217,12 @@ H2  =D2*$D$6+E2*$E$6+F2*$F$6+G2*$G$6
 
 **Por qué:** La decisión debe explicar la relación entre calidad, velocidad, tamaño del modelo y costo, no solo el puntaje.
 
-- {% include step_label.html %} Crear la hoja `Recomendacion` y escribir la opción elegida, el motivo, el riesgo principal y la condición que haría cambiar la decisión.
 
-- {% include step_label.html %} Guardar como `Demo03_Matriz_Costo_Rendimiento_[INICIALES].xlsx`.
+{% assign tracking_task_id = "t005" %}
+
+- {% include step_label.html id="s012" %} Crear la hoja `Recomendacion` y escribir la opción elegida, el motivo, el riesgo principal y la condición que haría cambiar la decisión.
+
+- {% include step_label.html id="s013" %} Guardar como `Demo03_Matriz_Costo_Rendimiento_[INICIALES].xlsx`.
 
 **Al terminar esta tarea debes tener:**
 

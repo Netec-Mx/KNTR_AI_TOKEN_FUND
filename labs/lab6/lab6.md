@@ -1,4 +1,8 @@
 ---
+course_id: kntraitokenfund
+lab_id: l006
+tracking: true
+position: 6
 layout: lab
 title: "Demostración 6. Construir pronósticos base, crecimiento y pico con análisis de sensibilidad"
 permalink: /lab6/lab6/
@@ -81,9 +85,12 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** Un pronóstico hereda los errores de su línea base; hay que validarla antes de proyectarla.
 
-- {% include step_label.html %} Descargar y abrir [Demo06_Pronosticos_Sensibilidad.xlsx]({{ '/Capitulo03/recursos/Demo06_Pronosticos_Sensibilidad.xlsx' | relative_url }}).
 
-- {% include step_label.html %} Comparar la hoja `Linea_Base` con tu resultado de la Demostración 2: total USD 1,228.80.
+{% assign tracking_task_id = "t001" %}
+
+- {% include step_label.html id="s001" %} Descargar y abrir [Demo06_Pronosticos_Sensibilidad.xlsx]({{ '/Capitulo03/recursos/Demo06_Pronosticos_Sensibilidad.xlsx' | relative_url }}).
+
+- {% include step_label.html id="s002" %} Comparar la hoja `Linea_Base` con tu resultado de la Demostración 2: total USD 1,228.80.
 
 - **Qué verás:** la fila Total separa costo de entrada y de salida, que se usan en la sensibilidad.
 
@@ -99,7 +106,10 @@ Utiliza esta información durante la demostración.
 
 **Por qué:** El escenario base es la referencia contra la que se comparan los demás.
 
-- {% include step_label.html %} En la hoja `Pronostico`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t002" %}
+
+- {% include step_label.html id="s003" %} En la hoja `Pronostico`, escribir las siguientes fórmulas:
 
 ```text
 C2  =Linea_Base!$C$5*(1+Supuestos!$B$2)^B2
@@ -107,7 +117,7 @@ C2  =Linea_Base!$C$5*(1+Supuestos!$B$2)^B2
 
 - **Copiar:** copiar C2 hasta C13 (diciembre).
 
-- {% include step_label.html %} En C14 calcular el total anual:
+- {% include step_label.html id="s004" %} En C14 calcular el total anual:
 
 ```text
 C14  =SUMA(C2:C13)
@@ -128,7 +138,10 @@ C14  =SUMA(C2:C13)
 
 **Por qué:** El pico de noviembre solo afecta a AURA Atiende; aplicarlo al total exageraría el presupuesto.
 
-- {% include step_label.html %} En la hoja `Pronostico`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t003" %}
+
+- {% include step_label.html id="s005" %} En la hoja `Pronostico`, escribir las siguientes fórmulas:
 
 ```text
 D2  =Linea_Base!$C$5*(1+Supuestos!$B$3)^B2
@@ -138,14 +151,14 @@ F2  =D2+SI(A2=Supuestos!$B$4,E2*(Supuestos!$B$5-1),0)
 
 - **Copiar:** seleccionar D2:F2 y copiar hasta la fila 13.
 
-- {% include step_label.html %} Calcular los totales anuales:
+- {% include step_label.html id="s006" %} Calcular los totales anuales:
 
 ```text
 D14  =SUMA(D2:D13)
 F14  =SUMA(F2:F13)
 ```
 
-- {% include step_label.html %} Comprobar: crecimiento USD 23,319.09 al año; pico USD 25,433.11; noviembre del pico USD 4,766.91.
+- {% include step_label.html id="s007" %} Comprobar: crecimiento USD 23,319.09 al año; pico USD 25,433.11; noviembre del pico USD 4,766.91.
 
 - **Opcional:** insertar un gráfico de líneas con las columnas C, D y F para mostrar los tres escenarios.
 
@@ -162,7 +175,10 @@ F14  =SUMA(F2:F13)
 
 **Por qué:** La sensibilidad indica qué supuesto vigilar: si un factor mueve mucho el costo, necesita un control o un indicador propio.
 
-- {% include step_label.html %} En la hoja `Sensibilidad`, escribir las siguientes fórmulas:
+
+{% assign tracking_task_id = "t004" %}
+
+- {% include step_label.html id="s008" %} En la hoja `Sensibilidad`, escribir las siguientes fórmulas:
 
 ```text
 B2  =Pronostico!$D$14*(1+Supuestos!$B$6)
@@ -177,7 +193,7 @@ B6  =Linea_Base!$C$5*((1+Supuestos!$B$3*(1+Supuestos!$B$6))^12-1)/(Supuestos!$B$
 C6  =Linea_Base!$C$5*((1+Supuestos!$B$3*(1-Supuestos!$B$6))^12-1)/(Supuestos!$B$3*(1-Supuestos!$B$6))
 ```
 
-- {% include step_label.html %} En la hoja `Sensibilidad`, escribir las siguientes fórmulas:
+- {% include step_label.html id="s009" %} En la hoja `Sensibilidad`, escribir las siguientes fórmulas:
 
 ```text
 D2  =B2-Pronostico!$D$14
@@ -187,7 +203,7 @@ F2  =D2-E2
 
 - **Copiar:** copiar D2:F2 hasta la fila 6.
 
-- {% include step_label.html %} Ordenar la tabla de mayor a menor rango (**Datos > Ordenar** por la columna F) para obtener un diagrama de tornado en forma de tabla.
+- {% include step_label.html id="s010" %} Ordenar la tabla de mayor a menor rango (**Datos > Ordenar** por la columna F) para obtener un diagrama de tornado en forma de tabla.
 
 - **Qué verás:** volumen y precio empatan en primer lugar; los tokens de entrada pesan más del doble que los de salida porque representan 69 % del costo.
 
@@ -204,9 +220,12 @@ F2  =D2-E2
 
 **Por qué:** Un rango con supuestos explícitos es más honesto que una cifra única, y permite acordar alertas.
 
-- {% include step_label.html %} En la hoja `Pronostico`, debajo de la tabla, escribir el rango (mínimo: base; esperado: crecimiento; máximo: pico + 20 % de volumen) y los dos supuestos más sensibles.
 
-- {% include step_label.html %} Guardar como `Demo06_Pronosticos_Sensibilidad_[INICIALES].xlsx`.
+{% assign tracking_task_id = "t005" %}
+
+- {% include step_label.html id="s011" %} En la hoja `Pronostico`, debajo de la tabla, escribir el rango (mínimo: base; esperado: crecimiento; máximo: pico + 20 % de volumen) y los dos supuestos más sensibles.
+
+- {% include step_label.html id="s012" %} Guardar como `Demo06_Pronosticos_Sensibilidad_[INICIALES].xlsx`.
 
 **Al terminar esta tarea debes tener:**
 

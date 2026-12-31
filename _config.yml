@@ -6,6 +6,9 @@ repository: "Netec-Mx/KNTR_AI_TOKEN_FUND"
 include:
   - .well-known
 exclude:
+  - .bundle
+  - vendor
+  - node_modules
   - .github
   - scripts/
   - Gemfile
